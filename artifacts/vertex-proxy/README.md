@@ -277,7 +277,11 @@ my-key:sk-abcdef:给 SillyTavern 用     # name:key:description
 
 ---
 
-## 🗄️ 数据库持久化与 Token 出口策略
+## 🗄️ 数据库持久化与 Token 出口策略（重要）
+
+> **强制要求：获取 Token 必须走订阅链接里的代理节点。**
+>
+> 本项目禁止使用 Racknerd/Replit 服务器直连 IP 获取 Recaptcha Token，也禁止在生产环境里绕过代理直连 Google/Vertex。默认配置 `STRICT_PROXY=1`，只要订阅节点代理不可用，就会直接失败并提示错误，不会偷偷切回直连。
 
 ### SQLite 持久化
 
@@ -302,7 +306,16 @@ CONFIG_DB_PATH=./config/vertex_proxy.db
 
 ### 禁止使用 Racknerd/Replit 直连 IP 获取 Token
 
-默认 `STRICT_PROXY=1`。Recaptcha Token 获取和 Vertex 请求都必须经由订阅节点启动的本地 SOCKS5 代理，不能直接使用 Racknerd/Replit 出口 IP。
+默认 `STRICT_PROXY=1`。Recaptcha Token 获取和 Vertex 请求都必须经由订阅链接解析出来的节点启动本地 SOCKS5 代理，不能直接使用 Racknerd/Replit 出口 IP。
+
+Token 获取顺序：
+
+1. 先读取数据库中的订阅链接。
+2. 默认优先使用 `https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/yudou66.txt` 拉取节点。
+3. 再使用内置备用订阅链接。
+4. 从订阅节点启动本地 `socks5://127.0.0.1:1080`。
+5. Recaptcha Token 请求必须通过这个 SOCKS5 代理发出。
+6. 如果两个订阅都不可用，或节点都无法获取 Token，直接跳过并返回错误，不允许直连。
 
 如果指定订阅和内置备用订阅都无法提供可用节点，或所有订阅节点都获取不到 Token，服务会跳过直连并返回明确错误。此时请到 `/proxy-manager` 或 `/admin` 添加新的订阅链接或自定义节点。
 
