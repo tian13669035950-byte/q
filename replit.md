@@ -32,3 +32,5 @@ See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and pa
 - Updated `upstream-a/artifacts/vertex-proxy` to persist subscriptions and node configuration in SQLite, defaulting to `config/vertex_proxy.db`.
 - Token retrieval now prioritizes `https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/yudou66.txt` and keeps `STRICT_PROXY=1` behavior so token and Vertex traffic do not fall back to direct Racknerd/Replit IPs.
 - Added `upstream-a/artifacts/vertex-proxy/deploy.sh`, `.env.example`, and `upstream-a/DEPLOY.md` for one-command deployment and documentation.
+- Copied the publishable proxy service into `artifacts/vertex-proxy` and configured `.replit-artifact/artifact.toml` with production run command `bash artifacts/vertex-proxy/deploy.sh`, `STRICT_PROXY=1`, health check `/health`, and root preview path `/`.
+- Disabled `.replit-artifact` metadata inside the cloned `upstream-a` backup directories to avoid duplicate publish paths; the active publish target is `artifacts/vertex-proxy`.

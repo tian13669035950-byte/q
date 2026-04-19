@@ -9,15 +9,18 @@ name = "Vertex AI Proxy"
 paths = ["/"]
 
 [services.development]
-run = "PORT=8000 python3 main.py"
+run = "PORT=${PORT:-8000} STRICT_PROXY=${STRICT_PROXY:-1} bash deploy.sh"
 
 [services.production]
 
 [services.production.run]
-args = ["bash", "-c", "python3 -m pip install -r artifacts/vertex-proxy/requirements.txt -q && cd artifacts/vertex-proxy && python3 main.py"]
+args = ["bash", "artifacts/vertex-proxy/deploy.sh"]
 
 [services.production.run.env]
 PORT = "8000"
+STRICT_PROXY = "1"
+KEEPALIVE = "0"
+PYTHONUNBUFFERED = "1"
 
 [services.production.health.startup]
 path = "/health"
