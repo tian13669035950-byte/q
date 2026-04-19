@@ -25,3 +25,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## External Repository Work
+
+- Cloned `https://github.com/tian13669035950-byte/a` into `upstream-a/`.
+- Updated `upstream-a/artifacts/vertex-proxy` to persist subscriptions and node configuration in SQLite, defaulting to `config/vertex_proxy.db`.
+- Token retrieval now prioritizes `https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/yudou66.txt` and keeps `STRICT_PROXY=1` behavior so token and Vertex traffic do not fall back to direct Racknerd/Replit IPs.
+- Added `upstream-a/artifacts/vertex-proxy/deploy.sh`, `.env.example`, and `upstream-a/DEPLOY.md` for one-command deployment and documentation.

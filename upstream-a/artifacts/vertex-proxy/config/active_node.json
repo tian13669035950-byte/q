@@ -1,0 +1,21 @@
+{
+  "mode": "xray",
+  "node": {
+    "protocol": "vless",
+    "name": "CF官方优选",
+    "uuid": "73bcd72f-9545-4cb8-8daf-7d004501880d",
+    "address": "162.159.152.244",
+    "port": 443,
+    "network": "ws",
+    "security": "tls",
+    "sni": "tian110110.us.ci",
+    "path": "/proxyip=8.219.155.125,8.222.185.236,198.13.37.176,45.32.17.67",
+    "host": "tian110110.us.ci",
+    "fp": "chrome",
+    "skip_cert_verify": false,
+    "country": "US",
+    "colo": "SEA",
+    "exit_ip": "8.229.164.244",
+    "latency_ms": 12
+  }
+}
